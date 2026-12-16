@@ -1,0 +1,13 @@
+{
+  "name": "astute-site",
+  "private": true,
+  "description": "Concept website for Astute by Darshit Parsana",
+  "scripts": {
+    "build:js": "esbuild dev/src/engine.js --bundle --minify --format=esm --target=es2020 --outfile=site/app.js",
+    "serve": "python3 -m http.server 8811 --directory site"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.0",
+    "three": "0.170.0"
+  }
+}

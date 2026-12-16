@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Client words · Astute</title>
+<meta name="claude:search" content="The testimonials page of a luxury events company, shown as a stack of handwritten-style letters with wax seals that the visitor flips through by button, swipe or arrow keys, followed by a trusted-by grid.">
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<style>
+#heard{min-height:100vh;min-height:100svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,5vw,90px);align-items:center;padding:clamp(110px,15vh,150px) var(--gut) clamp(50px,8vh,90px)}
+#heard .lead{margin-top:22px;max-width:40ch}
+#heard .nav{display:flex;align-items:center;gap:14px;margin-top:34px;font:500 13px/1.35 var(--sans);color:var(--lake)}
+#letters{position:relative;height:min(64vh,560px);outline:none;touch-action:pan-y}
+.letter{position:absolute;inset:0;background:#F3EADF;color:#3a2025;padding:clamp(26px,4vw,52px);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 70px rgba(0,0,0,.45);transform:translate(calc(var(--d)*14px),calc(var(--d)*-12px)) rotate(calc(var(--d)*2.2deg - 1deg));z-index:calc(10 - var(--d));transition:transform .7s cubic-bezier(.2,.7,.1,1),opacity .5s;background-image:repeating-linear-gradient(transparent 0 33px,rgba(90,31,43,.08) 33px 34px)}
+.letter.out{transform:translate(120%,-10%) rotate(14deg)!important;opacity:0}
+.letter.outb{transform:translate(-120%,-10%) rotate(-14deg)!important;opacity:0}
+.letter blockquote{margin:0;font:400 clamp(22px,2.2vw,34px)/1.35 var(--serif);color:#2A1015}
+.letter .by{display:flex;align-items:center;justify-content:space-between;gap:20px;font:500 13px/1.35 var(--sans);color:#8C5A5F}
+.letter .seal{width:58px;height:58px;border-radius:50%;background:#7a2232;display:grid;place-items:center;box-shadow:inset 0 0 0 4px #8e2c3d,0 4px 10px rgba(0,0,0,.25)}
+.letter .seal img{width:30px;filter:brightness(1.6)}
+@media (max-width:900px){#heard{grid-template-columns:1fr}#letters{height:62vh}}
+#trust h2{margin-bottom:clamp(30px,5vh,50px)}
+#trust .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:rgba(198,154,135,.25);border:1px solid rgba(198,154,135,.25)}
+#trust .g div{background:var(--ink);min-height:110px;display:grid;place-items:center;font:500 13px/1.35 var(--sans);color:var(--lake);text-align:center;padding:12px}
+#trust .g div:first-child{color:var(--ivory);font:600 20px var(--sans);letter-spacing:.06em}</style>
+</head>
+<body data-page="words">
+<div id="loader" role="status" aria-label="Loading Client words"><div class="in"><span class="mono"><img class="m0" src="brand/monogram-gold.png" alt=""><img class="m1" src="brand/monogram-gold.png" alt=""></span></div></div>
+<canvas id="gl" aria-hidden="true"></canvas><div id="fade"></div>
+<header class="top">
+<a class="logo" href="index.html" aria-label="Astute by Darshit Parsana, home"><img class="lg-l" src="brand/wordmark-ivory.png" alt="Astute by Darshit Parsana"><img class="lg-d" src="brand/wordmark-burgundy.png" alt=""></a>
+<nav aria-label="Main"><a href="story.html">Our story</a><a href="occasions.html">Occasions</a><a href="approach.html">Approach</a><a href="work.html">Work</a><a href="words.html" aria-current=page>Client words</a><a class="btn solid" href="enquire.html">Begin a conversation</a><button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button></nav>
+</header>
+<nav id="menu" aria-label="Menu"><a href="index.html">Home</a><a href="story.html">Our story</a><a href="occasions.html">Occasions</a><a href="approach.html">Approach</a><a href="work.html">Work</a><a href="words.html" aria-current=page>Client words</a><a href="enquire.html">Begin a conversation</a><p>[WhatsApp] · [Email] · Rajkot</p></nav>
+
+<main>
+<section class="sec" id="heard">
+<div><p class="eyebrow">Client words</p><h1 class="t1">In their <em>own words.</em></h1>
+<p class="lead">The truest review of an occasion is how people still talk about it, years later. A few letters from the people we have celebrated with.</p>
+<div class="nav"><button class="btn line" id="lprev" aria-label="Previous letter">Back</button><button class="btn solid" id="lnext">Next letter</button><span id="lcount" aria-live="polite"></span></div>
+<p style="margin-top:22px;font-size:13px;color:rgba(233,218,210,.72)">Letters will be added with each client’s approval. Drag or swipe the top letter, or use the arrow keys.</p></div>
+<div id="letters" tabindex="0" aria-label="Letters from clients"><article class="letter"><blockquote>“[An approved testimonial, in the client’s own words, about how the wedding felt.]”</blockquote><div class="by"><span>[Name] · Wedding · [City]</span><span class="seal"><img src="brand/monogram-rose.png" alt=""></span></div></article><article class="letter"><blockquote>“[An approved testimonial, in the client’s own words, about how the private celebration felt.]”</blockquote><div class="by"><span>[Name] · Private celebration · [City]</span><span class="seal"><img src="brand/monogram-rose.png" alt=""></span></div></article><article class="letter"><blockquote>“[An approved testimonial, in the client’s own words, about how the corporate experience felt.]”</blockquote><div class="by"><span>[Name] · Corporate experience · [City]</span><span class="seal"><img src="brand/monogram-rose.png" alt=""></span></div></article><article class="letter"><blockquote>“[An approved testimonial, in the client’s own words, about how the navratri felt.]”</blockquote><div class="by"><span>[Name] · Navratri · [City]</span><span class="seal"><img src="brand/monogram-rose.png" alt=""></span></div></article></div></section>
+<section class="sec pad rule" id="trust"><h2 class="t2">Trusted <em>by.</em></h2>
+<div class="g"><div>CREDAI</div><div>[Client logo]</div><div>[Client logo]</div><div>[Client logo]</div><div>[Client logo]</div><div>[Client logo]</div></div></section>
+<section class="sec band rule" id="next"><div><h2>Your words could be <em>here next.</em></h2><p>Tell us what you imagine, even if it is only a feeling.</p></div>
+<div class="ctas"><a class="btn solid" href="enquire.html">Begin a conversation</a><a class="btn line" href="enquire.html">WhatsApp us</a></div></section>
+</main>
+<footer>
+<div class="g"><a class="logo" href="index.html"><img src="brand/wordmark-ivory.png" alt="Astute by Darshit Parsana"></a>
+<nav aria-label="Footer"><a href="story.html">Our story</a><a href="occasions.html">Occasions</a><a href="approach.html">Approach</a><a href="work.html">Work</a><a href="words.html">Client words</a><a href="enquire.html">Enquire</a></nav>
+<div class="c"><span>[WhatsApp]</span><span>[Email]</span><span>[Studio address, Rajkot]</span><span>[Instagram] · [LinkedIn]</span></div></div>
+<div class="s"><span>Astute by Darshit Parsana · Imagination, exquisitely realised. · © 2026 Astute</span><span>Concept draft. Imagery is AI-generated for illustration and will be replaced with Astute's own photography.</span></div>
+</footer>
+<div class="hov" id="hov" aria-hidden="true"><img alt=""></div>
+<div class="cur" id="cur" aria-hidden="true"><div class="ring"><span>Explore</span></div></div>
+<script>window.PAGE={}</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Occasions · Astute</title>
+<meta name="claude:search" content="The occasions page of a luxury events company. The visitor stands inside a 3D ring of event photographs that turns as they scroll through weddings, private celebrations, corporate experiences and talent, then browses five crafts with pictures that follow the pointer and watches a gold route draw from Rajkot to Udaipur to Africa.">
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/inter-tight.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<style>.hov{position:fixed;left:0;top:0;z-index:15;pointer-events:none}.hov img{display:block;width:clamp(220px,22vw,340px);aspect-ratio:4/5;object-fit:cover;transform:translate(-50%,-50%) rotate(-3deg) scale(.6);opacity:0;transition:opacity .35s,transform .5s cubic-bezier(.2,.7,.1,1);box-shadow:0 30px 70px rgba(0,0,0,.5)}.hov.on img{opacity:1;transform:translate(-50%,-50%) rotate(-3deg) scale(1)}
+#ring .shade{position:absolute;inset:auto 0 0 0;height:60%;background:linear-gradient(transparent,rgba(20,7,9,.92) 70%);pointer-events:none;opacity:clamp(0,var(--p,0)*12,1)}
+#ring .intro{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:0 24px;background:radial-gradient(55% 50% at 50% 50%,rgba(20,7,9,.7),transparent);opacity:clamp(0,1 - var(--p,0)*16,1)}
+#ring .intro p{margin-top:18px;font:500 13px/1.35 var(--sans);color:var(--lake)}
+#ring .occ{position:absolute;left:var(--gut);right:var(--gut);bottom:clamp(34px,7vh,72px);display:grid;opacity:clamp(0,(var(--p,0) - .03)*14,1)}
+#ring .o{grid-area:1/1;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:18px clamp(24px,5vw,80px);align-items:end;opacity:0;transform:translateY(30px);transition:opacity .7s,transform .9s cubic-bezier(.2,.7,.1,1);pointer-events:none}
+#ring .o.on{opacity:1;transform:none;pointer-events:auto}
+#ring .o h2 small{display:block;font:500 13px/1.35 var(--sans);color:var(--lake);margin-bottom:8px}
+#ring .o p{max-width:44ch}
+#ring .o ul{list-style:none;margin:16px 0 18px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+#ring .o li{font-size:13px;padding:6px 12px;border:1px solid rgba(198,154,135,.4);border-radius:999px}
+#ring .bars{position:absolute;top:clamp(100px,13.5vh,134px);right:var(--gut);display:flex;gap:6px;width:min(240px,40vw)}
+#ring .bars i{flex:1;height:2px;background:rgba(198,154,135,.25);overflow:hidden}
+#ring .bars i b{display:block;height:100%;background:var(--ivory);transform-origin:left;transform:scaleX(var(--f,0))}
+@media (max-width:800px){#ring .o{grid-template-columns:1fr}#ring .o ul{display:none}#ring .bars{top:auto;bottom:14px;left:var(--gut);width:auto}}
+#roof .h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:flex-end;margin-bottom:clamp(36px,6vh,60px)}
+#roof .h p{max-width:40ch}
+#roof .row{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:12px 40px;align-items:baseline;padding:24px 0;border-top:1px solid rgba(198,154,135,.25)}
+#roof .row:last-child{border-bottom:1px solid rgba(198,154,135,.25)}
+#roof .row h3{transition:color .4s,transform .6s cubic-bezier(.2,.7,.1,1)}
+#roof .row:hover h3{color:var(--lake);transform:translateX(20px);font-style:normal}
+@media (max-width:800px){#roof .row{grid-template-columns:1fr}}
+#route{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,5vw,80px);align-items:center}
+#route .t p{margin-top:16px;max-width:36ch}
+#route svg{width:100%;height:auto;overflow:visible}
+#route .path{fill:none;stroke:#C9A15A;stroke-width:1.5;stroke-dasharray:1400;stroke-dashoffset:calc(1400 - min(1,max(0,(var(--q,0) - .15)*2.2))*1400)}
+#route .ghost{fill:none;stroke:rgba(198,154,135,.25);stroke-width:1;stroke-dasharray:4 8}
+#route .pt{opacity:min(1,max(0,(var(--q,0) - var(--at))*8));transition:opacity .3s}
+#route text{font:400 24px Newsreader,Times,serif;fill:#F7F1E7}
+#route text.s{font:13px "Inter Tight",sans-serif;fill:rgba(247,241,231,.75)}
+@media (max-width:800px){#route{grid-template-columns:1fr}}</style>
+</head>
+<body data-page="occasions">
+<div id="loader" role="status" aria-label="Loading Occasions"><div class="in"><span class="mono"><img class="m0" src="brand/monogram-gold.png" alt=""><img class="m1" src="brand/monogram-gold.png" alt=""></span></div></div>
+<canvas id="gl" aria-hidden="true"></canvas><div id="fade"></div>
+<header class="top">
+<a class="logo" href="index.html" aria-label="Astute by Darshit Parsana, home"><img class="lg-l" src="brand/wordmark-ivory.png" alt="Astute by Darshit Parsana"><img class="lg-d" src="brand/wordmark-burgundy.png" alt=""></a>
+<nav aria-label="Main"><a href="story.html">Our story</a><a href="occasions.html" aria-current=page>Occasions</a><a href="approach.html">Approach</a><a href="work.html">Work</a><a href="words.html">Client words</a><a class="btn solid" href="enquire.html">Begin a conversation</a><button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button></nav>
+</header>
+<nav id="menu" aria-label="Menu"><a href="index.html">Home</a><a href="story.html">Our story</a><a href="occasions.html" aria-current=page>Occasions</a><a href="approach.html">Approach</a><a href="work.html">Work</a><a href="words.html">Client words</a><a href="enquire.html">Begin a conversation</a><p>[WhatsApp] · [Email] · Rajkot</p></nav>
+
+<main>
+<section class="sec" id="ring" data-scene="ring" data-list="ring" data-name="Four occasions" style="height:400vh">
+<div class="stick"><img class="fb" loading="lazy" src="img/03.jpg" alt=""><div class="shade"></div>
+<div class="bars" data-bars><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+<div class="intro"><div><h1 class="t1">Four ways <em>to gather.</em></h1><p>Scroll, and the room turns around you.</p></div></div>
+<div class="occ" data-steps="k"><div class="o on"><h2 class="t2"><small>Weddings</small>Two families. <em>One story.</em></h2><div><p>A hundred rituals, a thousand guests, one unforgettable celebration, shaped around your people and the way you want to remember them.</p><ul><li>Mehendi, haldi and sangeet</li><li>Pheras and reception</li><li>Destination weddings</li><li>Guest travel and stays</li><li>Décor, light and sound</li></ul><a class="ul" href="enquire.html">Plan your wedding</a></div></div><div class="o"><h2 class="t2"><small>Private celebrations</small>The people <em>you love.</em></h2><div><p>Milestone birthdays, anniversaries, long-overdue reunions. Intimate evenings designed with feeling, down to the last candle.</p><ul><li>Milestone birthdays</li><li>Anniversaries</li><li>Engagements</li><li>Reunions and house parties</li><li>Themed evenings</li></ul><a class="ul" href="enquire.html">Plan a celebration</a></div></div><div class="o"><h2 class="t2"><small>Corporate experiences</small>Your brand, <em>in the room.</em></h2><div><p>Launches, openings, galas and conferences with presence and polish, where every detail says exactly who you are.</p><ul><li>Launches and openings</li><li>Dealer and partner meets</li><li>Award nights and galas</li><li>Conferences</li><li>Brand activations</li></ul><a class="ul" href="enquire.html">Plan a brand experience</a></div></div><div class="o"><h2 class="t2"><small>Talent &amp; entertainment</small>The spotlight <em>is theirs.</em></h2><div><p>The right artist can change the energy of an entire night. We find them, book them, and handle everything before the first note.</p><ul><li>Singers and live bands</li><li>DJs and live acts</li><li>Anchors and hosts</li><li>Choreography</li><li>Celebrity appearances</li></ul><a class="ul" href="enquire.html">Enquire about talent</a></div></div></div></div></section>
+<section class="sec pad" id="roof"><p class="ghost" aria-hidden="true">Under one roof.</p><div class="h"><h2 class="t2">Everything, <em>under one roof.</em></h2><p>Whatever the occasion, the same five crafts come together, led by one producer who knows every detail.</p></div><div class="row" data-hover-img="01"><h3 class="t3">Concept &amp; design</h3><p>Mood, story, colour and flow, drawn and agreed before anything is built.</p></div><div class="row" data-hover-img="08"><h3 class="t3">Décor &amp; florals</h3><p>Mandaps, stages, tablescapes and installations, made by our own makers.</p></div><div class="row" data-hover-img="05"><h3 class="t3">Production &amp; technical</h3><p>Light, sound, LED, rigging and show-calling, run to the second.</p></div><div class="row" data-hover-img="15"><h3 class="t3">Hospitality &amp; guest care</h3><p>Arrivals, stays, travel and the small kindnesses guests remember.</p></div><div class="row" data-hover-img="06"><h3 class="t3">Talent &amp; entertainment</h3><p>Artists, anchors, choreographers and celebrity appearances.</p></div></section>
+<section class="sec pad rule" id="route"><div class="t"><p class="eyebrow">Where we work</p><h2 class="t2">From Rajkot, to <em>wherever your story takes us.</em></h2><p>Our team travels with the occasion: the makers, the producers and the people who already know how you like things done.</p></div>
+<svg viewBox="0 0 1000 480" role="img" aria-label="A route from Rajkot to Udaipur to Africa, and on to your destination"><path class="ghost" d="M90 380 Q 240 120 470 170 Q 720 220 860 390 Q 930 470 980 300"/><path class="path" d="M90 380 Q 240 120 470 170 Q 720 220 860 390"/><g class="pt" style="--at:0.12"><circle cx="90" cy="380" r="7" fill="#F7F1E7"/><circle cx="90" cy="380" r="16" fill="none" stroke="#C9A15A" stroke-opacity=".5"/><text x="90" y="350" text-anchor="middle">Rajkot</text><text class="s" x="90" y="420" text-anchor="middle">Where it began</text></g><g class="pt" style="--at:0.32"><circle cx="470" cy="170" r="7" fill="#F7F1E7"/><circle cx="470" cy="170" r="16" fill="none" stroke="#C9A15A" stroke-opacity=".5"/><text x="470" y="140" text-anchor="middle">Udaipur</text><text class="s" x="470" y="210" text-anchor="middle">Palace gardens and lakes</text></g><g class="pt" style="--at:0.52"><circle cx="860" cy="390" r="7" fill="#F7F1E7"/><circle cx="860" cy="390" r="16" fill="none" stroke="#C9A15A" stroke-opacity=".5"/><text x="860" y="360" text-anchor="middle">Africa</text><text class="s" x="860" y="430" text-anchor="middle">Vows by the ocean</text></g><text class="s" x="975" y="285" text-anchor="end">[Your destination]</text></svg></section>
+<section class="sec band rule" id="next"><div><h2>Which one <em>is yours?</em></h2><p>Tell us what you imagine, even if it is only a feeling.</p></div>
+<div class="ctas"><a class="btn solid" href="enquire.html">Begin a conversation</a><a class="btn line" href="enquire.html">WhatsApp us</a></div></section>
+</main>
+<footer>
+<div class="g"><a class="logo" href="index.html"><img src="brand/wordmark-ivory.png" alt="Astute by Darshit Parsana"></a>
+<nav aria-label="Footer"><a href="story.html">Our story</a><a href="occasions.html">Occasions</a><a href="approach.html">Approach</a><a href="work.html">Work</a><a href="words.html">Client words</a><a href="enquire.html">Enquire</a></nav>
+<div class="c"><span>[WhatsApp]</span><span>[Email]</span><span>[Studio address, Rajkot]</span><span>[Instagram] · [LinkedIn]</span></div></div>
+<div class="s"><span>Astute by Darshit Parsana · Imagination, exquisitely realised. · © 2026 Astute</span><span>Concept draft. Imagery is AI-generated for illustration and will be replaced with Astute's own photography.</span></div>
+</footer>
+<div class="hov" id="hov" aria-hidden="true"><img alt=""></div>
+<div class="cur" id="cur" aria-hidden="true"><div class="ring"><span>Explore</span></div></div>
+<script>window.PAGE={"ring": [{"img": "03"}, {"img": "08"}, {"img": "14"}, {"img": "04"}, {"img": "02"}, {"img": "15"}, {"img": "05"}, {"img": "16"}, {"img": "13"}, {"img": "06"}, {"img": "07"}, {"img": "12"}]}</script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
