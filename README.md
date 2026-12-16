@@ -18,11 +18,20 @@ The repo includes `wrangler.jsonc`, which points Cloudflare at `site/`.
 - run `npx wrangler deploy` from the repo root, or
 - upload the contents of `site/` by hand.
 
-## Change the script
+## Change the site
+
+The generated pages, script and full-size images are optimised into `site/` by `dev/optimize.py`:
+
+- photos become WebP in two sizes (1600px, and 900px for phones and low-power devices);
+- logos are resized and converted to WebP;
+- fonts are cut to Latin characters, and the serif is fixed at its display size;
+- the stylesheet and script get content-hashed names and are cached for a year;
+- backup photos for browsers without 3D load only when they are needed.
 
 ```
 npm install
-npm run build:js   # rebuilds site/app.js from dev/src/engine.js
+npm run build:js   # bundles dev/src/engine.js
+npm run optimize   # writes the optimised site/ (needs Pillow, fonttools and brotli)
 npm run serve      # preview at http://localhost:8811
 ```
 

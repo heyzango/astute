@@ -1,4 +1,5 @@
-import * as THREE from 'three';
+import { AdditiveBlending, AmbientLight, BackSide, BoxGeometry, BufferAttribute, BufferGeometry, CircleGeometry, Color, CylinderGeometry, DataTexture, DirectionalLight, DoubleSide, EdgesGeometry, FrontSide, GridHelper, Group, IcosahedronGeometry, InstancedBufferAttribute, InstancedMesh, Line, LineBasicMaterial, LineSegments, MathUtils, Mesh, MeshBasicMaterial, MeshStandardMaterial, Object3D, PerspectiveCamera, PlaneGeometry, PointLight, Points, Raycaster, Scene, ShaderMaterial, SphereGeometry, SpotLight, TextureLoader, TorusGeometry, Vector2, Vector3, WebGLRenderer } from 'three';
+const THREE = { AdditiveBlending, AmbientLight, BackSide, BoxGeometry, BufferAttribute, BufferGeometry, CircleGeometry, Color, CylinderGeometry, DataTexture, DirectionalLight, DoubleSide, EdgesGeometry, FrontSide, GridHelper, Group, IcosahedronGeometry, InstancedBufferAttribute, InstancedMesh, Line, LineBasicMaterial, LineSegments, MathUtils, Mesh, MeshBasicMaterial, MeshStandardMaterial, Object3D, PerspectiveCamera, PlaneGeometry, PointLight, Points, Raycaster, Scene, ShaderMaterial, SphereGeometry, SpotLight, TextureLoader, TorusGeometry, Vector2, Vector3, WebGLRenderer };
 
 {
 const $ = (s, r = document) => r.querySelector(s);
@@ -46,7 +47,7 @@ const hov = $('#hov');
 if (hov && fine) {
   const hi = $('img', hov);
   $$('[data-hover-img]').forEach(r => {
-    r.addEventListener('pointerenter', () => { hi.src = `img/${r.dataset.hoverImg}.jpg`; hov.classList.add('on'); });
+    r.addEventListener('pointerenter', () => { hi.src = `img/m/${r.dataset.hoverImg}.webp`; hov.classList.add('on'); });
     r.addEventListener('pointerleave', () => hov.classList.remove('on'));
   });
   addEventListener('pointermove', e => { hov.style.transform = `translate(${e.clientX}px,${e.clientY}px)`; }, { passive: true });
@@ -240,6 +241,7 @@ if (!reduce && canvas) {
 const finish = () => { root.style.setProperty('--lp', '1'); setTimeout(() => root.classList.add('ready'), 450); };
 if (!renderer) {
   root.classList.add('static');
+  $$('img[data-src]').forEach(i => { i.src = i.dataset.src; });
   if (canvas) canvas.style.display = 'none';
   requestAnimationFrame(finish);
   const tick = () => {
@@ -261,7 +263,7 @@ for (const s of secs) s.tex = texOf(s);
 const tex = {}, tp = {};
 const tl = new THREE.TextureLoader();
 const loadTex = f => tp[f] || (tp[f] = new Promise(res => {
-  tl.load(`img/${f}.jpg`, t => { t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); t.userData.a = t.image.width / t.image.height; tex[f] = t; res(); }, undefined, () => res());
+  tl.load(`img/${lowPower ? 'm/' : ''}${f}.webp`, t => { t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); t.userData.a = t.image.width / t.image.height; tex[f] = t; res(); }, undefined, () => res());
 }));
 const first = [...new Set(secs.filter(s => s.scene !== 'none' && s.top < vh * 1.6).flatMap(s => s.tex))];
 let loaded = 0;
