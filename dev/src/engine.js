@@ -15,7 +15,7 @@ const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const lerp = (a, b, t) => a + (b - a) * t;
 const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 const PAGE = window.PAGE || {};
-const PAGES = { 'index.html': 'Home', 'story.html': 'Our story', 'occasions.html': 'Occasions', 'approach.html': 'Our approach', 'work.html': 'Work', 'words.html': 'Client words', 'enquire.html': 'Begin a conversation' };
+const PAGES = { 'index.html': 'Home', 'about.html': 'About', 'story.html': 'About', 'occasions.html': 'Occasions', 'approach.html': 'Our approach', 'work.html': 'Work', 'words.html': 'Client words', 'enquire.html': 'Begin a conversation' };
 
 /* ---------- page transitions: the curtain falls, then rises on the next page ---------- */
 const lname = $('#lname');
@@ -212,7 +212,7 @@ if (form) {
     bar.style.transform = `scaleX(${(i + 1) / steps.length})`;
     lab.textContent = `${i + 1} of ${steps.length}`;
     $('#fback').hidden = i === 0;
-    $('#fnext').textContent = i === steps.length - 1 ? 'Send to Astute' : 'Continue';
+    $('#fnext').textContent = i === steps.length - 1 ? ($('#fnext').dataset.last || 'Send') : 'Continue';
     const f = steps[i].querySelector('input,textarea,select'); if (f && fine) f.focus({ preventScroll: true });
   };
   const g = $('#guests'), gv = $('#gval');
@@ -225,8 +225,6 @@ if (form) {
     if (req) { req.reportValidity(); return; }
     if (at < steps.length - 1) { show(at + 1); return; }
     FORM.p = 1; FORM.done = true;
-    const nm = ($('#fname').value || '').trim().split(' ')[0];
-    $('#thanksName').textContent = nm ? `Thank you, ${nm}.` : 'Thank you.';
     root.classList.add('sent');
   });
   show(0);

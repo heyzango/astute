@@ -10,7 +10,7 @@ from fontTools.varLib import instancer
 from fontTools import subset
 
 src, out = sys.argv[1], sys.argv[2]
-PAGES = ['index', 'story', 'occasions', 'approach', 'work', 'words', 'enquire']
+PAGES = ['index', 'about', 'occasions', 'approach', 'work', 'words', 'enquire']
 if os.path.exists(out):
     shutil.rmtree(out)
 os.makedirs(f'{out}/img/m'); os.makedirs(f'{out}/brand'); os.makedirs(f'{out}/fonts')
