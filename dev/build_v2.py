@@ -300,6 +300,38 @@ enq2_css = enq_css + '''
 #ask h1{font-size:min(var(--t1),3.6vw);white-space:nowrap}
 @media (max-width:900px){#ask h1{font-size:min(var(--t1),calc((100vw - 2*var(--gut))/10.5))}}
 .fl+.fl{margin-top:6px}
+.dd,.dp{position:relative}
+.ddb{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;font:16px var(--sans);color:rgba(247,241,231,.5);text-align:left;background:rgba(20,7,9,.6);border:1px solid rgba(198,154,135,.35);padding:12px 14px;min-height:48px;cursor:pointer;border-radius:0}
+.ddb::after{content:"";width:8px;height:8px;border-right:1.5px solid var(--lake);border-bottom:1.5px solid var(--lake);transform:translateY(-3px) rotate(45deg);transition:transform .3s}
+.dp .ddb::after{width:14px;height:12px;border:1.5px solid var(--lake);border-top-width:4px;border-radius:2px;transform:none}
+.open .ddb{border-color:var(--lake)}.dd.open .ddb::after{transform:translateY(2px) rotate(-135deg)}
+.set .ddb{color:var(--ivory)}
+.ddb:focus-visible,.ddl li:focus-visible,.dpp button:focus-visible{outline:2px solid var(--lake);outline-offset:1px}
+.ddl,.dpp{position:absolute;z-index:20;top:calc(100% + 6px);left:0;background:#1c0a0e;border:1px solid rgba(198,154,135,.35);box-shadow:0 24px 60px rgba(0,0,0,.55);animation:ddIn .25s cubic-bezier(.2,.7,.2,1)}
+@keyframes ddIn{from{opacity:0;transform:translateY(-6px)}}
+.ddl{right:0;list-style:none;margin:0;padding:6px 0;max-height:260px;overflow:auto;overscroll-behavior:contain}
+.ddl li{padding:11px 16px;font-size:15px;color:var(--ivory);cursor:pointer}
+.ddl li:hover,.ddl li:focus{background:rgba(198,154,135,.14);outline:0}
+.ddl li[aria-selected=true]{color:var(--lake)}
+.ddl li[data-v="Outside India"]{border-top:1px solid rgba(198,154,135,.18);margin-top:6px;padding-top:15px}
+.dpp{width:min(320px,100%);padding:16px}
+.up .ddl,.up .dpp{top:auto;bottom:calc(100% + 6px)}
+.dph{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.dph b{font:350 20px var(--serif);color:var(--ivory)}
+.dph button{width:34px;height:34px;border:1px solid rgba(198,154,135,.3);background:none;cursor:pointer;position:relative;border-radius:6px}
+.dph button::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;border-left:1.5px solid var(--ivory);border-bottom:1.5px solid var(--ivory);transform:translate(-30%,-50%) rotate(45deg)}
+.dph .nx::after{transform:translate(-70%,-50%) rotate(-135deg)}
+.dph button:disabled{opacity:.25;cursor:default}
+.dpw,.dpg{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
+.dpw span{font-size:11px;color:var(--lake);padding-bottom:6px}
+.dpg button{aspect-ratio:1;border:0;background:none;color:var(--ivory);font:14px var(--sans);cursor:pointer;border-radius:6px}
+.dpg button:hover:not(:disabled){background:rgba(198,154,135,.16)}
+.dpg button:disabled{opacity:.22;cursor:default}
+.dpg button.td{box-shadow:inset 0 0 0 1px rgba(198,154,135,.5)}
+.dpg button[aria-pressed=true]{background:var(--lake);color:#1c0a0e}
+.dpf{display:flex;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(198,154,135,.18)}
+.dpf button{background:none;border:0;padding:6px 0;color:var(--lake);font:13px var(--sans);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.dpf button:hover{color:var(--ivory)}
 .sub{font-size:13px;color:var(--lake);margin:18px 0 8px}
 #direct .g{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
 #direct .lead{max-width:48ch;margin:-10px 0 clamp(28px,5vh,44px)}'''
@@ -311,8 +343,10 @@ enq2_body = f'''<section class="sec" id="ask" data-scene="stage" data-img="01" d
 <div class="fp"><span id="fstep">1 of 5</span><i><b id="fbar"></b></i></div>
 <fieldset><legend>What are we celebrating?</legend><div class="opts">{opts}</div></fieldset>
 <fieldset hidden><legend>City or venue</legend>
-<label class="fl"><span class="sr">City or venue</span><input type="text" name="where" autocomplete="address-level2" aria-label="City or venue"></label>
-<label class="fl">Approximate date<input type="month" name="when"></label></fieldset>
+<div class="fl"><span class="sr" id="whereL">City</span><div class="dd"><button type="button" class="ddb" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="whereL"><span class="v">Select a city</span></button><ul class="ddl" role="listbox" aria-labelledby="whereL" hidden><li role="option" aria-selected="false" data-v="Rajkot">Rajkot</li><li role="option" aria-selected="false" data-v="Ahmedabad">Ahmedabad</li><li role="option" aria-selected="false" data-v="Surat">Surat</li><li role="option" aria-selected="false" data-v="Vadodara">Vadodara</li><li role="option" aria-selected="false" data-v="Mumbai">Mumbai</li><li role="option" aria-selected="false" data-v="Delhi NCR">Delhi NCR</li><li role="option" aria-selected="false" data-v="Jaipur">Jaipur</li><li role="option" aria-selected="false" data-v="Udaipur">Udaipur</li><li role="option" aria-selected="false" data-v="Goa">Goa</li><li role="option" aria-selected="false" data-v="Outside India" data-other>Outside India</li><li role="option" aria-selected="false" data-v="Somewhere else" data-other>Somewhere else</li><li role="option" aria-selected="false" data-v="Not decided yet">Not decided yet</li></ul><input type="hidden" name="where"></div></div>
+<label class="fl ddo" hidden>Tell us the city or venue<input type="text" name="where_detail" autocomplete="address-level2"></label>
+<label class="fl">Venue, if you have one<input type="text" name="venue" placeholder="Optional"></label>
+<div class="fl"><span id="whenL">Approximate date</span><div class="dp"><button type="button" class="ddb" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="whenL"><span class="v">Select a date</span></button><div class="dpp" role="dialog" aria-label="Choose a date" hidden><div class="dph"><button type="button" class="pv" aria-label="Previous month"></button><b class="mt" aria-live="polite"></b><button type="button" class="nx" aria-label="Next month"></button></div><div class="dpw"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div><div class="dpg"></div><div class="dpf"><button type="button" class="om"></button><button type="button" class="ns">Not decided yet</button></div></div><input type="hidden" name="when"></div></div></fieldset>
 <fieldset hidden><legend>Guest count</legend>
 <div class="range"><output id="gval" for="guests">200</output><input type="range" id="guests" name="guests" min="20" max="1500" step="10" value="200" aria-label="Guest count"></div>
 <p class="sub">Budget range (optional)</p><div class="opts" role="radiogroup" aria-label="Budget range (optional)">{bud}</div></fieldset>

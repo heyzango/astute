@@ -213,8 +213,64 @@ if (form) {
     lab.textContent = `${i + 1} of ${steps.length}`;
     $('#fback').hidden = i === 0;
     $('#fnext').textContent = i === steps.length - 1 ? ($('#fnext').dataset.last || 'Send') : 'Continue';
-    const f = steps[i].querySelector('input,textarea,select'); if (f && fine) f.focus({ preventScroll: true });
+    closeAll();
+    const f = steps[i].querySelector('.ddb,input:not([type=hidden]),textarea,select'); if (f && fine) f.focus({ preventScroll: true });
   };
+  /* custom city dropdown + date picker */
+  const closeAll = () => $$('.dd.open,.dp.open', form).forEach(d => { d.classList.remove('open'); $('.ddb', d).setAttribute('aria-expanded', 'false'); $('.ddl,.dpp', d).hidden = true; });
+  const toggle = d => { const o = !d.classList.contains('open'); closeAll(); if (o) { d.classList.add('open'); $('.ddb', d).setAttribute('aria-expanded', 'true'); const pnl = $('.ddl,.dpp', d); d.classList.remove('up'); pnl.hidden = false; const r = pnl.getBoundingClientRect(), br = d.getBoundingClientRect(); if (r.bottom > innerHeight - 8 && br.top - r.height - 6 > 70) d.classList.add('up'); } return o; };
+  document.addEventListener('click', e => { if (!e.target.closest('.dd,.dp')) closeAll(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('.dd.open,.dp.open', form)) { const d = $('.dd.open,.dp.open', form); closeAll(); $('.ddb', d).focus(); } });
+  $$('.dd', form).forEach(d => {
+    const b = $('.ddb', d), l = $('.ddl', d), h = $('input', d), other = $('.ddo', d.closest('fieldset'));
+    b.addEventListener('click', () => { if (toggle(d)) { const s = $('[aria-selected=true]', l) || $('li', l); s.focus(); } });
+    b.addEventListener('keydown', e => { if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !d.classList.contains('open')) { e.preventDefault(); b.click(); } });
+    $$('li', l).forEach(li => {
+      li.tabIndex = -1;
+      const pick = () => {
+        $$('li', l).forEach(x => x.setAttribute('aria-selected', 'false')); li.setAttribute('aria-selected', 'true');
+        h.value = li.dataset.v; $('.v', b).textContent = li.textContent; d.classList.add('set'); closeAll(); b.focus();
+        if (other) { other.hidden = !li.hasAttribute('data-other'); if (!other.hidden) $('input', other).focus(); }
+      };
+      li.addEventListener('click', pick);
+      li.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); }
+        else if (e.key === 'ArrowDown') { e.preventDefault(); (li.nextElementSibling || li).focus(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); (li.previousElementSibling || li).focus(); }
+        else if (e.key === 'Tab') closeAll();
+      });
+    });
+  });
+  $$('.dp', form).forEach(d => {
+    const b = $('.ddb', d), h = $('input', d), g = $('.dpg', d), pv = $('.pv', d), MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const n0 = new Date(), today = new Date(n0.getFullYear(), n0.getMonth(), n0.getDate());
+    let vy = today.getFullYear(), vm = today.getMonth(), sel = null;
+    const pad = n => String(n).padStart(2, '0');
+    const set = (val, label) => { h.value = val; $('.v', b).textContent = label; d.classList.add('set'); closeAll(); b.focus(); };
+    const draw = () => {
+      $('.mt', d).textContent = `${MN[vm]} ${vy}`;
+      pv.disabled = vy === today.getFullYear() && vm === today.getMonth();
+      const first = (new Date(vy, vm, 1).getDay() + 6) % 7, n = new Date(vy, vm + 1, 0).getDate();
+      let html = '<span></span>'.repeat(first);
+      for (let k = 1; k <= n; k++) {
+        const dt = new Date(vy, vm, k);
+        html += `<button type="button" data-d="${k}" aria-label="${k} ${MN[vm]} ${vy}"${dt < today ? ' disabled' : ''}${sel && +sel === +dt ? ' aria-pressed="true"' : ''}${+dt === +today ? ' class="td"' : ''}>${k}</button>`;
+      }
+      g.innerHTML = html;
+      $('.om', d).textContent = `Sometime in ${MN[vm]}`;
+    };
+    g.addEventListener('click', e => {
+      const t = e.target.closest('button[data-d]'); if (!t || t.disabled) return;
+      sel = new Date(vy, vm, +t.dataset.d);
+      set(`${vy}-${pad(vm + 1)}-${pad(t.dataset.d)}`, sel.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' }));
+    });
+    pv.addEventListener('click', () => { if (--vm < 0) { vm = 11; vy--; } draw(); });
+    $('.nx', d).addEventListener('click', () => { if (++vm > 11) { vm = 0; vy++; } draw(); });
+    $('.om', d).addEventListener('click', () => { sel = null; set(`${vy}-${pad(vm + 1)}`, `Sometime in ${MN[vm]} ${vy}`); });
+    $('.ns', d).addEventListener('click', () => { sel = null; set('undecided', 'Not decided yet'); });
+    b.addEventListener('click', () => { draw(); if (toggle(d)) (g.querySelector('[aria-pressed=true]') || g.querySelector('button:not(:disabled)')).focus({ preventScroll: true }); });
+    draw();
+  });
   const g = $('#guests'), gv = $('#gval');
   if (g) { const upd = () => { gv.textContent = +g.value >= 1500 ? '1,500 or more' : (+g.value).toLocaleString('en-IN'); }; g.addEventListener('input', upd); upd(); }
   $$('.chips button', form).forEach(b => b.addEventListener('click', () => b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'))));
