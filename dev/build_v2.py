@@ -260,7 +260,7 @@ work2_css = work_css + '''
 #feat .ctas{margin-top:28px}'''
 mont = ''.join(f'<img src="img/{im}.jpg" alt=""{"" if i == 0 else " loading=lazy"}>' for i, im in enumerate(MONT))
 work2_body = f'''<section class="sec pad" id="gallery">
-<div class="h"><div><h1 class="t1">Made for the moment. <em>Remembered long after.</em></h1><p>Every occasion has a story behind it. Here are a few we have had the pleasure of bringing to life.</p></div></div>
+<div class="h"><div><h1 class="t1 two">Made for the moment.<br><em>Remembered long after.</em></h1><p>Every occasion has a story behind it. Here are a few we have had the pleasure of bringing to life.</p></div></div>
 <div class="montage" aria-hidden="true">{mont}</div>
 <div class="bar"><div id="filters" role="group" aria-label="Filter stories"><button data-f="all" aria-pressed="true">All</button><button data-f="wedding" aria-pressed="false">Weddings</button><button data-f="celebration" aria-pressed="false">Celebrations</button><button data-f="corporate" aria-pressed="false">Corporate</button><button data-f="talent" aria-pressed="false">Talent</button></div></div>
 <div id="grid">{cards}</div></section>
