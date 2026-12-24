@@ -76,13 +76,6 @@ img{max-width:100%}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
 .finale .ctas{justify-content:center}
 
-footer{position:relative;z-index:2;background:var(--ink);border-top:1px solid rgba(198,154,135,.2);padding:clamp(56px,9vh,96px) var(--gut) 36px;display:grid;gap:40px}
-footer .g{display:flex;flex-wrap:wrap;justify-content:space-between;gap:32px;align-items:flex-start}
-footer .logo img{height:44px;width:auto}
-footer nav{display:flex;flex-wrap:wrap;gap:12px 28px;font-size:15px}
-footer nav a{color:rgba(233,218,210,.8)}footer nav a:hover{color:var(--ivory)}
-footer .c{display:grid;gap:6px;font-size:15px}
-footer .s{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:13px;color:rgba(233,218,210,.72)}
 
 .cur{position:fixed;left:0;top:0;z-index:40;pointer-events:none;display:none}
 .fine .cur{display:block}
@@ -197,3 +190,16 @@ h2 em,h3 em{color:inherit!important}
 
 h1.t1.two{max-width:none}
 @media (min-width:701px){h1.t1.two{white-space:nowrap}}
+
+footer.ft{position:relative;z-index:2;background:var(--ink);border-top:1px solid rgba(198,154,135,.2);padding:clamp(64px,11vh,120px) var(--gut) 28px}
+.ft-g{display:grid;grid-template-columns:minmax(0,5fr) repeat(3,minmax(0,2fr));gap:clamp(28px,4vw,64px);align-items:start}
+.ft-b .logo img{height:clamp(40px,4vw,56px);width:auto;display:block}
+.ft-b p{margin:18px 0 28px;font:350 clamp(20px,1.7vw,26px)/1.3 var(--serif);color:rgba(247,241,231,.85);max-width:22ch}
+.ft-c{display:grid;gap:10px;font-size:15px;color:rgba(233,218,210,.8)}
+.ft-c h2{margin:0 0 6px;font:400 13px var(--sans);color:var(--lake)}
+.ft-c a{color:inherit;width:max-content}.ft-c a:hover{color:var(--ivory)}
+.ft-s{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:clamp(56px,10vh,110px);padding-top:22px;border-top:1px solid rgba(198,154,135,.16);font-size:13px;color:rgba(233,218,210,.6)}
+@media (max-width:900px){.ft-g{grid-template-columns:repeat(3,minmax(0,1fr))}.ft-b{grid-column:1/-1}}
+@media (max-width:560px){.ft-g{grid-template-columns:1fr 1fr}.ft-c:last-child{grid-column:auto}}
+
+#curtain .end{opacity:calc(1 - var(--o,0));translate:0 calc(var(--o,0) * 60px)}

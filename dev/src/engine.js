@@ -174,6 +174,7 @@ function domUpdate(sy) {
     s.v = clamp(Math.min(s.top + s.h, sy + vh) - Math.max(s.top, sy), 0, vh) / vh;
     s.q = clamp((sy + vh - s.top) / (s.h + vh));
     if (Math.abs(s.q - s.lq) > 0.0008) { s.el.style.setProperty('--q', s.q.toFixed(4)); s.lq = s.q; }
+    const o = clamp((sy + vh - s.top - s.h) / (vh * .35)); if (Math.abs(o - (s.lo ?? -1)) > 0.002) { s.el.style.setProperty('--o', o.toFixed(3)); s.lo = o; }
     if (s.top <= sy + 40 && s.top + s.h > sy + 40) hdrLight = s.light;
     if (Math.abs(s.p - s.lp) > 0.0004) {
       s.el.style.setProperty('--p', s.p.toFixed(4)); s.lp = s.p;
