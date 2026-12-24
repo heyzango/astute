@@ -207,3 +207,4 @@ footer.ft{position:relative;z-index:2;background:var(--ink);border-top:1px solid
 @media (max-width:560px){.ft-g{grid-template-columns:1fr 1fr}.ft-c:last-child{grid-column:auto}}
 
 #curtain .end{opacity:calc(1 - var(--o,0));translate:0 calc(var(--o,0) * 60px)}
+#rail{transition:opacity .4s}#rail.gone{opacity:0;pointer-events:none}

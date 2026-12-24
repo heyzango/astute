@@ -195,6 +195,8 @@ function domUpdate(sy) {
     if (s.v > best) { best = s.v; bi = s.i; }
   }
   if (footer && footer.offsetTop <= sy + 40) hdrLight = false;
+  if (best === 0) bi = -1;
+  if (rail) rail.classList.toggle('gone', !!footer && footer.offsetTop < sy + vh * .55);
   if (hdrLight !== hdrOn) { root.classList.toggle('hdr-l', hdrLight); hdrOn = hdrLight; }
   if (bi !== railOn) { railLinks.forEach(a => a.classList.toggle('on', +a.dataset.sec === bi)); railOn = bi; }
 }
