@@ -7,7 +7,7 @@ FOOTER = '''<footer>
 <div class="g"><a class="logo" href="index.html"><img src="brand/wordmark-ivory.png" alt="Astute by Darshit Parsana"></a>
 <nav aria-label="Footer"><a href="about.html">About</a><a href="occasions.html">Occasions</a><a href="approach.html">Our approach</a><a href="work.html">Work</a><a href="words.html">Client words</a><a href="enquire.html">Begin a conversation</a></nav>
 <div class="c"><span>[WhatsApp]</span><span>[Email]</span><span>[Address]</span><span>[Instagram] · [LinkedIn]</span></div></div>
-<div class="s"><span>Astute by Darshit Parsana · Imagination, exquisitely realised.</span><span>Concept draft. Imagery is AI-generated for illustration and will be replaced with Astute's own photography.</span></div>
+<div class="s"><span>Astute by Darshit Parsana · Imagination, exquisitely realised.</span></div>
 </footer>'''
 
 def band(h, cta='Begin a conversation', href='enquire.html', p=''):
@@ -297,7 +297,8 @@ opts = ''.join(f'<label><input type="radio" name="occasion" value="{o}"{" requir
 bud = ''.join(f'<label><input type="radio" name="budget" value="{b}">{b}</label>' for b in BUDGET)
 enq2_css = enq_css + '''
 #ask .lede{font:17px/1.5 var(--sans)!important;color:var(--ivory);max-width:44ch}
-#ask h1{font-size:var(--t1)}
+#ask h1{font-size:min(var(--t1),3.6vw);white-space:nowrap}
+@media (max-width:900px){#ask h1{font-size:min(var(--t1),calc((100vw - 2*var(--gut))/10.5))}}
 .fl+.fl{margin-top:6px}
 .sub{font-size:13px;color:var(--lake);margin:18px 0 8px}
 #direct .g{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}

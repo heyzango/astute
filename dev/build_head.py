@@ -16,7 +16,7 @@ FOOTER = '''<footer>
 <div class="g"><a class="logo" href="index.html"><img src="brand/wordmark-ivory.png" alt="Astute by Darshit Parsana"></a>
 <nav aria-label="Footer"><a href="story.html">Our story</a><a href="occasions.html">Occasions</a><a href="approach.html">Approach</a><a href="work.html">Work</a><a href="words.html">Client words</a><a href="enquire.html">Enquire</a></nav>
 <div class="c"><span>[WhatsApp]</span><span>[Email]</span><span>[Studio address, Rajkot]</span><span>[Instagram] · [LinkedIn]</span></div></div>
-<div class="s"><span>Astute by Darshit Parsana · Imagination, exquisitely realised. · © 2026 Astute</span><span>Concept draft. Imagery is AI-generated for illustration and will be replaced with Astute's own photography.</span></div>
+<div class="s"><span>Astute by Darshit Parsana · Imagination, exquisitely realised. · © 2026 Astute</span></div>
 </footer>'''
 
 def finale(line):
