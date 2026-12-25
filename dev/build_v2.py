@@ -3,14 +3,11 @@ import re, glob, os
 exec(open('build_pages.py').read())  # brings in page(), header(), CSS blocks, HOME_FIX, fix_font ...
 
 NAV = [('about.html', 'About'), ('occasions.html', 'Occasions'), ('approach.html', 'Our approach'), ('work.html', 'Work'), ('words.html', 'Client words')]
-FOOTER = '''<footer class="ft">
-<div class="ft-g">
-<div class="ft-b"><a class="logo" href="index.html"><img src="brand/wordmark-ivory.png" alt="Astute by Darshit Parsana"></a><p>Imagination, exquisitely realised.</p><a class="btn solid" href="enquire.html">Begin a conversation</a></div>
-<nav class="ft-c" aria-label="Footer"><h2>Explore</h2><a href="about.html">About</a><a href="occasions.html">Occasions</a><a href="approach.html">Our approach</a><a href="work.html">Work</a><a href="words.html">Client words</a></nav>
-<div class="ft-c"><h2>Contact</h2><span>[WhatsApp]</span><span>[Email]</span><span>[Address]</span></div>
-<div class="ft-c"><h2>Follow</h2><span>[Instagram]</span><span>[LinkedIn]</span></div>
-</div>
-<div class="ft-s"><span>Astute by Darshit Parsana · Rajkot</span><span>© 2026 Astute</span></div>
+FOOTER = '''<footer>
+<div class="g"><a class="logo" href="index.html"><img src="brand/wordmark-ivory.png" alt="Astute by Darshit Parsana"></a>
+<nav aria-label="Footer"><a href="about.html">About</a><a href="occasions.html">Occasions</a><a href="approach.html">Our approach</a><a href="work.html">Work</a><a href="words.html">Client words</a><a href="enquire.html">Begin a conversation</a></nav>
+<div class="c"><span>[WhatsApp]</span><span>[Email]</span><span>[Address]</span><span>[Instagram] · [LinkedIn]</span></div></div>
+<div class="s"><span>Astute by Darshit Parsana · Imagination, exquisitely realised.</span></div>
 </footer>'''
 
 def band(h, cta='Begin a conversation', href='enquire.html', p=''):
