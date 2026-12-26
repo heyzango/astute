@@ -127,9 +127,13 @@ home_end = '''<section class="sec finale" id="curtain" data-scene="stage" data-i
 <p>The best ideas often begin that way. We would love to hear yours.</p>
 <div class="ctas"><a class="btn solid" href="enquire.html">Begin a conversation</a></div>
 </div></div></div></section>'''
-page('index.html', 'home', 'Astute: the art of extraordinary events', 'Astute',
-     'A cinematic, scroll-driven 3D homepage for a luxury events company in Rajkot. The visitor parts a velvet stage curtain, watches an empty field light up, glides through occasions and the approach, and flies past framed projects before the curtain closes on an enquiry. Burgundy, rose and ivory with an elegant serif.',
-     home_css + HOME_FIX + home_extra + '\n.finale h2{font-size:clamp(36px,4.6vw,80px);max-width:18ch;margin:0 auto}.finale h2 em{display:block}', home_body, {'projects': PROJECTS}, home_end)
+# Home: keep the earlier build (from build_pages), only swap in the current header, menu and footer
+import re as _re
+_h = open('index.html').read()
+_h = _re.sub(r'<header class="top">.*?</header>\n<nav id="menu".*?</nav>\n', lambda m: header('index.html').replace('<nav class="rail" id="rail" aria-label="Chapters on this page"></nav>', ''), _h, count=1, flags=_re.S)
+_h = _re.sub(r'<footer>.*?</footer>', lambda m: FOOTER, _h, count=1, flags=_re.S)
+_h = _h.replace('href="story.html"', 'href="about.html"')
+open('index.html', 'w').write(_h)
 
 # =============================== ABOUT ===============================
 about_css = story_css + '''
