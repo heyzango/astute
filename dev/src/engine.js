@@ -9,6 +9,9 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine = matchMedia('(pointer: fine)').matches;
 if (fine) root.classList.add('fine');
 root.classList.add('js');
+const HERO = (() => { let h = new URLSearchParams(location.search).get('hero'); try { if (h) sessionStorage.setItem('astuteHero', h); else h = sessionStorage.getItem('astuteHero'); } catch (e) {} return ['velvet', 'monogram', 'film'].includes(h) ? h : 'velvet'; })();
+root.dataset.hero = HERO;
+if (HERO !== 'velvet') { const hs = document.getElementById('hero'); if (hs) { delete hs.dataset.scene; delete hs.dataset.img; } }
 const lowPower = !fine || innerWidth < 700 || (navigator.hardwareConcurrency || 8) <= 4;
 const Q = lowPower ? .55 : 1;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
@@ -466,8 +469,8 @@ vec3 n=normalize(vec3(-dz/max(abs(dx),.001)*sign(dx),0.,1.));
 vec3 L=normalize(vec3(-X*.25,.7,1.));vS=dot(n,L);vF=sin(u*6.2831*10.);
 gl_Position=projectionMatrix*modelViewMatrix*vec4(X,Y,z,1.);}`;
 const CURTAIN_F = `uniform vec2 uRes;uniform float uGlow;varying float vS;varying vec2 vUv;varying float vF;
-void main(){vec3 base=vec3(.42,.13,.18),deep=vec3(.06,.015,.025),sheen=vec3(.86,.62,.55);
-float s=clamp(vS,0.,1.);vec3 col=mix(deep,base,pow(s,1.6))+sheen*pow(1.-s,4.)*.35*(.6+.4*vF);
+void main(){vec3 base=vec3(.23,.05,.075),deep=vec3(.025,.006,.01),sheen=vec3(.78,.58,.44);
+float s=clamp(vS,0.,1.);vec3 col=mix(deep,base,pow(s,1.8))+sheen*pow(1.-s,4.)*.2*(.6+.4*vF);
 vec2 f=gl_FragCoord.xy/uRes;float spot=smoothstep(1.05,.0,length(vec2((f.x-.5)*1.5,(f.y-.78)*1.1)));
 col*=.32+1.05*spot;col*=mix(.45,1.,smoothstep(0.,.4,vUv.y));
 col+=vec3(.9,.55,.3)*uGlow*smoothstep(.35,0.,abs(f.x-.5))*.25;
@@ -479,7 +482,7 @@ float sw=abs(sin(uv.x*3.14159*5.));float z=.12+sin(uv.x*6.2831*42.)*.015+(1.-uv.
 float d=cos(uv.x*6.2831*42.);vS=.55+.45*d;gl_Position=projectionMatrix*modelViewMatrix*vec4(X,Y,z,1.);}`;
 const VALANCE_F = `varying vec2 vUv;varying float vS;
 void main(){float sw=abs(sin(vUv.x*3.14159*5.));float edge=.62+.38*sw;float y=1.-vUv.y;if(y>edge)discard;
-vec3 col=mix(vec3(.06,.015,.025),vec3(.36,.11,.15),vS)*mix(1.,.55,y/edge);
+vec3 col=mix(vec3(.025,.006,.01),vec3(.2,.045,.07),vS)*mix(1.,.55,y/edge);
 float fr=smoothstep(edge-.06,edge-.035,y);col=mix(col,vec3(.72,.53,.28)*(.6+.5*vS),fr);
 gl_FragColor=vec4(col,1.);}`;
 
@@ -505,9 +508,10 @@ a*=.6+.4*fbm(vec2(vUv.x*6.,y*2.-uTime*.08));gl_FragColor=vec4(vec3(1.,.78,.55)*a
   scene.add(L, R);
   const val = new THREE.Mesh(new THREE.PlaneGeometry(1, 1, 300, 8), new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: { uW: { value: 1 }, uH: { value: 1 } }, vertexShader: VALANCE_V, fragmentShader: VALANCE_F }));
   val.frustumCulled = false; val.position.z = .62; scene.add(val);
-  const petals = makePetals(mob() ? 120 : 240, { w: 9, h: 7, z0: -2.4, z1: 3.6 });
+  const petals = makePetals(mob() ? 50 : 90, { w: 9, h: 7, z0: -2.4, z1: 3.6 });
+  petals.visible = mode === 'finale';
   scene.add(petals);
-  const dust = makeDust(mob() ? 220 : 420, { w: 6, h: 5, z0: -2.6, z1: .2 }, 34);
+  const dust = makeDust(mob() ? 120 : 220, { w: 6, h: 5, z0: -2.6, z1: .2 }, 34);
   scene.add(dust);
   let intro = 0, fp = 0;
   const st = { scene, cam };

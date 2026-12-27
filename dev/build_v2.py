@@ -49,8 +49,9 @@ home_extra = '''
 #founder h2{font-size:var(--t3);font-family:var(--sans);font-weight:500;letter-spacing:-.01em;color:var(--lake)}
 '''
 STEPS4 = [('Envision', 'First, we listen.'), ('Refine', 'Give the idea its shape.'), ('Sculpt', 'Bring every piece together.'), ('Actualise', 'Be there for the moment.')]
-home_body = f'''<section class="sec" id="hero" data-scene="stage" data-img="01" data-mode="hero" data-name="Welcome" style="height:200vh">
-<div class="stick"><img class="fb" src="img/01.jpg" alt="">
+home_body = f'''<section class="sec" id="hero" data-scene="stage" data-img="20" data-mode="hero" data-name="Welcome" style="height:200vh">
+<div class="stick"><img class="fb" src="img/20.jpg" alt="">
+<div class="hx" aria-hidden="true"><div class="hx-media"><img src="img/20.jpg" alt=""></div><div class="hx-mask"><img src="img/20.jpg" alt=""></div><img class="hx-mono ghost" src="brand/monogram-gold.png" alt=""><img class="hx-mono fill" src="brand/monogram-gold.png" alt=""><p class="hx-k">Astute · Est. 2014<i></i></p></div>
 <div class="t"><p class="kick">Astute · Est. 2014</p>
 <h1>The Art Of <em>Extraordinary Events.</em></h1>
 <div class="row"><p class="lede">A considered approach to extraordinary celebrations, where every detail is an expression of impeccable taste. From weddings and private celebrations to corporate events and artist management, one team brings it all together, from the first brief to the last guest.</p>
@@ -123,6 +124,7 @@ home_body = f'''<section class="sec" id="hero" data-scene="stage" data-img="01" 
 </div></section>'''
 home_end = '''<section class="sec finale" id="curtain" data-scene="stage" data-img="13" data-mode="finale" data-name="Your story" style="height:190vh">
 <div class="stick"><img class="fb" src="img/13.jpg" alt="">
+<nav class="hxsw" aria-label="Hero options for review"><span>Hero</span><a href="index.html?hero=velvet" data-h="velvet">1 · Velvet</a><a href="index.html?hero=monogram" data-h="monogram">2 · Monogram</a><a href="index.html?hero=film" data-h="film">3 · Film</a></nav>
 <div class="end"><div><h2>Tell us what you have in mind. <em>Even if it is only a feeling.</em></h2>
 <p>The best ideas often begin that way. We would love to hear yours.</p>
 <div class="ctas"><a class="btn solid" href="enquire.html">Begin a Conversation</a></div>
