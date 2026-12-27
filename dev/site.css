@@ -210,3 +210,5 @@ footer .s{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;mar
 #rail{transition:opacity .4s}#rail.gone{opacity:0;pointer-events:none}
 
 .hov{position:fixed;left:0;top:0;z-index:15;pointer-events:none}.hov img{display:block;width:clamp(220px,22vw,340px);aspect-ratio:4/5;object-fit:cover;transform:translate(-50%,-50%) rotate(-3deg) scale(.6);opacity:0;transition:opacity .35s,transform .5s cubic-bezier(.2,.7,.1,1);box-shadow:0 30px 70px rgba(0,0,0,.5)}.hov.on img{opacity:1;transform:translate(-50%,-50%) rotate(-3deg) scale(1)}
+
+#field h2{text-shadow:0 2px 24px rgba(10,3,5,.85),0 0 60px rgba(10,3,5,.6)}

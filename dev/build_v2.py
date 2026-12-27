@@ -5,12 +5,12 @@ exec(open('build_pages.py').read())  # brings in page(), header(), CSS blocks, H
 NAV = [('about.html', 'About'), ('occasions.html', 'Occasions'), ('approach.html', 'Our approach'), ('work.html', 'Work'), ('words.html', 'Client words')]
 FOOTER = '''<footer>
 <div class="g"><a class="logo" href="index.html"><img src="brand/wordmark-ivory.png" alt="Astute by Darshit Parsana"></a>
-<nav aria-label="Footer"><a href="about.html">About</a><a href="occasions.html">Occasions</a><a href="approach.html">Our approach</a><a href="work.html">Work</a><a href="words.html">Client words</a><a href="enquire.html">Begin a conversation</a></nav>
+<nav aria-label="Footer"><a href="about.html">About</a><a href="occasions.html">Occasions</a><a href="approach.html">Our approach</a><a href="work.html">Work</a><a href="words.html">Client words</a><a href="enquire.html">Begin a Conversation</a></nav>
 <div class="c"><span>[WhatsApp]</span><span>[Email]</span><span>[Address]</span><span>[Instagram] · [LinkedIn]</span></div></div>
 <div class="s"><span>Astute by Darshit Parsana · Imagination, exquisitely realised.</span></div>
 </footer>'''
 
-def band(h, cta='Begin a conversation', href='enquire.html', p=''):
+def band(h, cta='Begin a Conversation', href='enquire.html', p=''):
     return f'''<section class="sec band rule" id="next"><div><h2>{h}</h2>{f"<p>{p}</p>" if p else ""}</div>
 <div class="ctas"><a class="btn solid" href="{href}">{cta}</a></div></section>'''
 
@@ -52,10 +52,10 @@ STEPS4 = [('Envision', 'First, we listen.'), ('Refine', 'Give the idea its shape
 home_body = f'''<section class="sec" id="hero" data-scene="stage" data-img="01" data-mode="hero" data-name="Welcome" style="height:200vh">
 <div class="stick"><img class="fb" src="img/01.jpg" alt="">
 <div class="t"><p class="kick">Astute · Est. 2014</p>
-<h1>The art of <em>extraordinary events.</em></h1>
+<h1>The Art Of <em>Extraordinary Events.</em></h1>
 <div class="row"><p class="lede">A considered approach to extraordinary celebrations, where every detail is an expression of impeccable taste. From weddings and private celebrations to corporate events and artist management, one team brings it all together, from the first brief to the last guest.</p>
-<div class="ctas"><a class="btn solid" href="work.html">Explore our work</a><a class="btn line" href="enquire.html">Begin a conversation</a></div></div></div>
-<div class="step"><div><h2>Imagination, exquisitely realised.</h2></div></div>
+<div class="ctas"><a class="btn solid" href="work.html">Explore Our Work</a><a class="btn line" href="enquire.html">Begin a Conversation</a></div></div></div>
+
 <div class="cue">Scroll to part the curtain <i></i></div>
 </div></section>
 
@@ -71,7 +71,7 @@ home_body = f'''<section class="sec" id="hero" data-scene="stage" data-img="01" 
 <h2 class="split"><span class="l">A good occasion</span><span class="l"><span class="pill" style="background-image:url(img/02.jpg)"></span> brings people together.</span><span class="l">A remarkable one</span><span class="l"><span class="pill" style="background-image:url(img/16.jpg)"></span> <em>stays with them.</em></span></h2>
 <div class="foot">
 <p>It begins with a conversation. A family tradition, a feeling, a room full of people, an idea that is still finding its shape. At Astute, we listen closely, imagine boldly and take care of the thousand details that turn it into something real.</p>
-<div class="r"><p>Founded by Darshit Parsana in Rajkot, Astute brings design, production and hospitality together under one considered vision.</p><p><a class="ul" href="about.html">Get to know us</a></p></div>
+<div class="r"><p>Founded by Darshit Parsana in Rajkot, Astute brings design, production and hospitality together under one considered vision.</p><p><a class="ul" href="about.html">Get to Know Us</a></p></div>
 </div></div></section>
 
 <section class="sec" id="occasions" data-scene="carousel" data-imgs="03,04,05,06" data-name="Occasions" style="height:320vh">
@@ -91,11 +91,11 @@ home_body = f'''<section class="sec" id="hero" data-scene="stage" data-img="01" 
 <div><h2>A little magic. <em>A great deal of method.</em></h2>
 <p class="intro">The effortless feeling you remember is the result of a very deliberate process. Our event designers, planners and producers carry the creative vision from the first sketch to the final cue, together.</p>
 <ol id="steps" data-steps="0.12,0.92">{''.join(f'<li{" class=on" if i == 0 else ""}><h3>{a}</h3><p>{b}</p></li>' for i, (a, b) in enumerate(STEPS4))}</ol>
-<p style="margin-top:26px"><a class="ul" href="approach.html">Discover our approach</a></p>
+<p style="margin-top:26px"><a class="ul" href="approach.html">Discover Our Approach</a></p>
 </div></div></section>
 
 <section class="sec" id="place" data-scene="dust" data-name="Rajkot">
-<figure data-rv="clip"><img src="img/07.jpg" alt="A garba ground under hundreds of lanterns" loading="lazy"></figure>
+<figure data-rv="clip"><img src="img/14.jpg" alt="A welcome entrance in red and gold, lit for the evening" loading="lazy"></figure>
 <div data-rv><h2>From Rajkot, <em>with an instinct for hospitality.</em></h2>
 <p>We grew up around celebrations where everyone is welcomed, everyone is fed and no one leaves without a story. That generosity still informs how we work, wherever an occasion takes us.</p></div>
 </section>
@@ -104,7 +104,7 @@ home_body = f'''<section class="sec" id="hero" data-scene="stage" data-img="01" 
 <div class="stick"><img class="fb" src="img/08.jpg" alt="">
 <div class="intro"><h2>A few occasions that <em>became stories.</em></h2></div>
 <div class="cap out" aria-live="polite"><small></small><h3></h3><p></p></div>
-<p class="tour"><a class="ul" href="work.html">View our work</a></p>
+<p class="tour"><a class="ul" href="work.html">View Our Work</a></p>
 <div class="count"></div>
 </div></section>
 
@@ -119,21 +119,17 @@ home_body = f'''<section class="sec" id="hero" data-scene="stage" data-img="01" 
 <div><h2>A note from Darshit</h2>
 <blockquote>“I was twenty when I organised my first Navratri in Rajkot. I still remember watching people walk into something that had existed only as an idea weeks before. That moment never really left me. It is why I do this, and why we care as much about how an occasion feels as how beautifully it comes together.”</blockquote>
 <p class="who"><b>Darshit Parsana</b>Founder</p>
-<p style="margin-top:26px"><a class="ul" href="about.html">Read our story</a></p>
+<p style="margin-top:26px"><a class="ul" href="about.html">Read Our Story</a></p>
 </div></section>'''
 home_end = '''<section class="sec finale" id="curtain" data-scene="stage" data-img="13" data-mode="finale" data-name="Your story" style="height:190vh">
 <div class="stick"><img class="fb" src="img/13.jpg" alt="">
 <div class="end"><div><h2>Tell us what you have in mind. <em>Even if it is only a feeling.</em></h2>
 <p>The best ideas often begin that way. We would love to hear yours.</p>
-<div class="ctas"><a class="btn solid" href="enquire.html">Begin a conversation</a></div>
+<div class="ctas"><a class="btn solid" href="enquire.html">Begin a Conversation</a></div>
 </div></div></div></section>'''
-# Home: keep the earlier build (from build_pages), only swap in the current header, menu and footer
-import re as _re
-_h = open('index.html').read()
-_h = _re.sub(r'<header class="top">.*?</header>\n<nav id="menu".*?</nav>\n', lambda m: header('index.html').replace('<nav class="rail" id="rail" aria-label="Chapters on this page"></nav>', ''), _h, count=1, flags=_re.S)
-_h = _re.sub(r'<footer>.*?</footer>', lambda m: FOOTER, _h, count=1, flags=_re.S)
-_h = _h.replace('href="story.html"', 'href="about.html"')
-open('index.html', 'w').write(_h)
+page('index.html', 'home', 'Astute: the art of extraordinary events', 'Astute',
+     'A cinematic, scroll-driven 3D homepage for a luxury events company in Rajkot. The visitor parts a velvet stage curtain, watches an empty field light up, glides through occasions and the approach, and flies past framed projects before the curtain closes on an enquiry. Burgundy, rose and ivory with an elegant serif.',
+     home_css + HOME_FIX + home_extra + '\n.finale h2{font-size:clamp(36px,4.6vw,80px);max-width:18ch;margin:0 auto}.finale h2 em{display:block}', home_body, {'projects': PROJECTS}, home_end)
 
 # =============================== ABOUT ===============================
 about_css = story_css + '''
@@ -156,7 +152,7 @@ STD = [('02', 'Personal', 'We take the time to understand the people behind the 
        ('13', 'Considerate', 'We make the process feel as good as the occasion itself.')]
 std = ''.join(f'<div class="v"><figure data-rv="clip"><img src="img/{im}.jpg" alt="" loading="lazy"></figure><div data-rv><h3 class="t2">{k}.</h3><p>{d}</p></div></div>' for im, k, d in STD)
 about_body = f'''<section class="sec" id="begin" data-scene="lanterns" data-window="#arch" data-name="Beginning">
-<div><h1 class="t1">It started <em>with a feeling.</em></h1>
+<div><h1 class="t1">It Started <em>With a Feeling.</em></h1>
 <p class="lead">Before Astute had a name, there was a dreamer, an idea and a Navratri celebration in Rajkot.</p></div>
 <div id="arch"><img class="fb" src="img/07.jpg" alt="">{ARCH}</div>
 </section>
@@ -184,13 +180,13 @@ page('about.html', 'about', 'About · Astute', 'About',
 # =============================== OCCASIONS ===============================
 OCC2 = [
   ('Weddings', 'For the stories two families <em>will tell for years.</em>', 'A wedding is never just one day. It is a collection of rituals, personalities, reunions and once-in-a-lifetime moments. We bring them together with a thoughtful creative vision, giving each function a character of its own while keeping the celebration beautifully connected.',
-   'Creative direction; venue and layout planning; décor, florals and scenography; ceremonies and function flow; music and entertainment; guest hospitality, transfers and accommodation; vendor coordination; production and on-site direction', 'Plan your wedding'),
+   'Creative direction; venue and layout planning; décor, florals and scenography; ceremonies and function flow; music and entertainment; guest hospitality, transfers and accommodation; vendor coordination; production and on-site direction', 'Plan Your Wedding'),
   ('Private celebrations', 'For all the reasons that <em>deserve a gathering.</em>', 'A milestone birthday. An anniversary. A long-overdue reunion. Sometimes the most meaningful celebrations happen among the people who know us best. We create settings that feel intimate, thoughtful and unmistakably yours.',
-   'Concept and theme; table and menu design; lighting and sound; special moments and reveals; hosting, production and show flow', 'Plan a celebration'),
+   'Concept and theme; table and menu design; lighting and sound; special moments and reveals; hosting, production and show flow', 'Plan a Celebration'),
   ('Corporate experiences', 'Make an impression <em>worth keeping.</em>', 'When your brand brings people together, the experience becomes part of its story. From a product reveal to a gala evening, we shape the setting, the message and the movement of the event so everything feels unmistakably on brand.',
-   'Creative direction; staging, scenography and AV; show flow and content sequencing; speakers, anchors and performers; delegate and VIP hospitality; travel and accommodation; site and vendor management; on-site production', 'Plan a brand experience'),
+   'Creative direction; staging, scenography and AV; show flow and content sequencing; speakers, anchors and performers; delegate and VIP hospitality; travel and accommodation; site and vendor management; on-site production', 'Plan a Brand Experience'),
   ('Talent &amp; entertainment', 'The spotlight belongs on the talent. <em>The details belong with us.</em>', 'From the first conversation to the final encore, we manage the people and planning behind a seamless performance. The right artist, the right setting and a team that knows what needs to happen before anyone steps on stage.',
-   'Talent discovery and shortlisting; negotiation, contracts and riders; travel, accommodation and hospitality; technical checks and rehearsals; schedules and on-site artist liaison', 'Enquire about talent'),
+   'Talent discovery and shortlisting; negotiation, contracts and riders; travel, accommodation and hospitality; technical checks and rehearsals; schedules and on-site artist liaison', 'Enquire About Talent'),
 ]
 occ2_items = ''.join(f'''<div class="o{' on' if i == 0 else ''}"><h2 class="t2"><small>{n}</small>{h}</h2><div><p>{d}</p><p class="wh">What we handle</p><ul>{''.join(f'<li>{x.strip()[0].upper() + x.strip()[1:]}</li>' for x in L.split(';'))}</ul><a class="ul" href="enquire.html">{c}</a></div></div>''' for i, (n, h, d, L, c) in enumerate(OCC2))
 occ2_css = occ_css + '''
@@ -205,11 +201,11 @@ occ2_css = occ_css + '''
 occ2_body = f'''<section class="sec" id="ring" data-scene="ring" data-list="ring" data-name="Four occasions" style="height:420vh">
 <div class="stick"><img class="fb" src="img/03.jpg" alt=""><div class="shade"></div>
 <div class="bars" data-bars><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
-<div class="intro"><div><h1 class="t1">No two events. <em>No one-size-fits-all.</em></h1><p>A wedding has its own heartbeat. A milestone calls for its own kind of joy. A brand event has a different story to tell. We begin by understanding yours.</p></div></div>
+<div class="intro"><div><h1 class="t1">No Two Events. <em>No One-Size-Fits-All.</em></h1><p>A wedding has its own heartbeat. A milestone calls for its own kind of joy. A brand event has a different story to tell. We begin by understanding yours.</p></div></div>
 <div class="occ" data-steps="k">{occ2_items}</div></div></section>'''
 page('occasions.html', 'occasions', 'Occasions · Astute', 'Occasions',
      'The occasions page of a luxury events company. The visitor stands inside a 3D ring of event photographs that turns as they scroll through weddings, private celebrations, corporate experiences and talent and entertainment, each with what the team handles.',
-     occ2_css, occ2_body, {'ring': RING}, band('Something else in mind? <em>We like an interesting brief.</em>', 'Tell us about it'))
+     occ2_css, occ2_body, {'ring': RING}, band('Something else in mind? <em>We like an interesting brief.</em>', 'Tell Us About It'))
 
 # =============================== OUR APPROACH ===============================
 STEPS2 = [('Envision', 'First, we listen.', 'Tell us about your people, your traditions, the mood you want and the moments that matter. We ask questions, explore possibilities and find the idea worth building around.', 'A clear creative brief, concept direction and moodboards.'),
@@ -230,7 +226,7 @@ appr2_css = appr_css + '''
 appr2_body = f'''<section class="sec" id="build" data-scene="blueprint" data-name="Four stages" style="height:440vh">
 <div class="stick"><img class="fb" src="img/01.jpg" alt="">
 <img class="real" src="img/01.jpg" alt="The finished stage, lit for the evening" loading="lazy"><div class="realshade"></div>
-<div class="intro"><p class="eyebrow">Our approach</p><h1 class="t1">The beauty is in the details. <em>So is the work.</em></h1><p class="lead">The best events feel effortless to experience. Behind them are imagination, considered decisions and a team that knows when to lead, listen and act.</p></div>
+<div class="intro"><p class="eyebrow">Our approach</p><h1 class="t1">The Beauty Is in the Details. <em>So Is the Work.</em></h1><p class="lead">The best events feel effortless to experience. Behind them are imagination, considered decisions and a team that knows when to lead, listen and act.</p></div>
 <div class="panel"><div class="st" data-steps="0.02,0.98">{st2}</div></div>
 <div class="prog" data-steps="0.02,0.98"><span class="on">Envision</span><span>Refine</span><span>Sculpt</span><span>Actualise</span></div>
 </div></section>
@@ -264,7 +260,7 @@ work2_css = work_css + '''
 #feat .ctas{margin-top:28px}'''
 mont = ''.join(f'<img src="img/{im}.jpg" alt=""{"" if i == 0 else " loading=lazy"}>' for i, im in enumerate(MONT))
 work2_body = f'''<section class="sec pad" id="gallery">
-<div class="h"><div><h1 class="t1 two">Made for the moment.<br><em>Remembered long after.</em></h1><p>Every occasion has a story behind it. Here are a few we have had the pleasure of bringing to life.</p></div></div>
+<div class="h"><div><h1 class="t1 two">Made for the Moment.<br><em>Remembered Long After.</em></h1><p>Every occasion has a story behind it. Here are a few we have had the pleasure of bringing to life.</p></div></div>
 <div class="montage" aria-hidden="true">{mont}</div>
 <div class="bar"><div id="filters" role="group" aria-label="Filter stories"><button data-f="all" aria-pressed="true">All</button><button data-f="wedding" aria-pressed="false">Weddings</button><button data-f="celebration" aria-pressed="false">Celebrations</button><button data-f="corporate" aria-pressed="false">Corporate</button><button data-f="talent" aria-pressed="false">Talent</button></div></div>
 <div id="grid">{cards}</div></section>
@@ -276,16 +272,16 @@ work2_body = f'''<section class="sec pad" id="gallery">
 <div class="act" data-rv><small>The idea</small><p class="ph-t">[The creative thought that made this occasion different.]</p></div>
 <div class="act" data-rv><small>The details</small><p class="ph-t">[Three specific decisions that brought the idea to life: a design choice, a guest experience and a production challenge solved.]</p></div>
 <div class="act" data-rv><small>The memory</small><p class="ph-t">[A real moment, a real reaction or an approved client quote.]</p></div>
-<p class="note">Photography: credited, permission-cleared photographs only.</p>
-<div class="ctas"><a class="btn solid" href="enquire.html">Imagine something together</a></div></div></section>
-<div id="sheet" aria-hidden="true"><div class="in" role="dialog" aria-modal="true" aria-labelledby="st"><button class="btn line" id="sheetClose">Close</button><img alt=""><div class="tx"><small id="sk"></small><h2 class="t2" id="st"></h2><p id="sd"></p><div class="ctas"><a class="btn solid" href="enquire.html">Imagine something together</a></div></div></div></div>'''
+<p class="note">Photography: [Photographer credit]</p>
+<div class="ctas"><a class="btn solid" href="enquire.html">Imagine Something Together</a></div></div></section>
+<div id="sheet" aria-hidden="true"><div class="in" role="dialog" aria-modal="true" aria-labelledby="st"><button class="btn line" id="sheetClose">Close</button><img alt=""><div class="tx"><small id="sk"></small><h2 class="t2" id="st"></h2><p id="sd"></p><div class="ctas"><a class="btn solid" href="enquire.html">Imagine Something Together</a></div></div></div></div>'''
 page('work.html', 'work', 'Work · Astute', 'Work',
      'The portfolio page of a luxury events company: a slow montage of event photographs, filters for weddings, celebrations, corporate and talent, an asymmetric gallery of stories that open in a side panel, and a case-study template for a featured wedding.',
      work2_css, work2_body, {}, '')
 
 # =============================== CLIENT WORDS ===============================
 words2_body = f'''<section class="sec" id="heard">
-<div><p class="eyebrow">Client words</p><h1 class="t1">Some things are better said by <em>the people who were there.</em></h1>
+<div><p class="eyebrow">Client words</p><h1 class="t1">Some Things Are Better Said by <em>the People Who Were There.</em></h1>
 <p class="lead">The photographs tell one part of the story. Our clients tell the rest.</p>
 <div class="nav"><button class="btn line" id="lprev" aria-label="Previous letter">Back</button><button class="btn solid" id="lnext">Next letter</button><span id="lcount" aria-live="polite"></span></div>
 <p style="margin-top:22px;font-size:13px;color:rgba(233,218,210,.72)">Letters will be added with each client’s approval. Swipe the top letter, or use the arrow keys.</p></div>
@@ -340,31 +336,31 @@ enq2_css = enq_css + '''
 #direct .g{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
 #direct .lead{max-width:48ch;margin:-10px 0 clamp(28px,5vh,44px)}'''
 enq2_body = f'''<section class="sec" id="ask" data-scene="stage" data-img="01" data-mode="form" data-name="Begin">
-<div><h1 class="shadow">Every remarkable event <em>begins somewhere.</em></h1>
+<div><h1 class="shadow">Every Remarkable Event <em>Begins Somewhere.</em></h1>
 <p class="lede">Sometimes with a date and a venue. Sometimes with nothing more than an idea. Tell us a little about what you are imagining, and we will take the conversation from there.</p></div>
 <div class="card">
 <form id="enq" novalidate>
 <div class="fp"><span id="fstep">1 of 5</span><i><b id="fbar"></b></i></div>
-<fieldset><legend>What are we celebrating?</legend><div class="opts">{opts}</div></fieldset>
+<fieldset><legend class="sr">Your details</legend>
+<label class="fl">Your name*<input id="fname" type="text" name="name" required autocomplete="name"></label>
+<label class="fl">Email*<input type="email" name="email" required autocomplete="email"></label>
+<label class="fl">WhatsApp or phone<input type="tel" name="phone" autocomplete="tel"></label></fieldset>
+<fieldset hidden><legend>What are we celebrating?</legend><div class="opts">{opts}</div></fieldset>
 <fieldset hidden><legend>City or venue</legend>
 <div class="fl"><span class="sr" id="whereL">City</span><div class="dd"><button type="button" class="ddb" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="whereL"><span class="v">Select a city</span></button><ul class="ddl" role="listbox" aria-labelledby="whereL" hidden><li role="option" aria-selected="false" data-v="Rajkot">Rajkot</li><li role="option" aria-selected="false" data-v="Ahmedabad">Ahmedabad</li><li role="option" aria-selected="false" data-v="Surat">Surat</li><li role="option" aria-selected="false" data-v="Vadodara">Vadodara</li><li role="option" aria-selected="false" data-v="Mumbai">Mumbai</li><li role="option" aria-selected="false" data-v="Delhi NCR">Delhi NCR</li><li role="option" aria-selected="false" data-v="Jaipur">Jaipur</li><li role="option" aria-selected="false" data-v="Udaipur">Udaipur</li><li role="option" aria-selected="false" data-v="Goa">Goa</li><li role="option" aria-selected="false" data-v="Outside India" data-other>Outside India</li><li role="option" aria-selected="false" data-v="Somewhere else" data-other>Somewhere else</li><li role="option" aria-selected="false" data-v="Not decided yet">Not decided yet</li></ul><input type="hidden" name="where"></div></div>
-<label class="fl ddo" hidden>Tell us the city or venue<input type="text" name="where_detail" autocomplete="address-level2"></label>
-<label class="fl">Venue, if you have one<input type="text" name="venue" placeholder="Optional"></label>
+<label class="fl ddo" hidden>City or venue<input type="text" name="where_detail" autocomplete="address-level2"></label>
 <div class="fl"><span id="whenL">Approximate date</span><div class="dp"><button type="button" class="ddb" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="whenL"><span class="v">Select a date</span></button><div class="dpp" role="dialog" aria-label="Choose a date" hidden><div class="dph"><button type="button" class="pv" aria-label="Previous month"></button><b class="mt" aria-live="polite"></b><button type="button" class="nx" aria-label="Next month"></button></div><div class="dpw"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div><div class="dpg"></div><div class="dpf"><button type="button" class="om"></button><button type="button" class="ns">Not decided yet</button></div></div><input type="hidden" name="when"></div></div></fieldset>
 <fieldset hidden><legend>Guest count</legend>
 <div class="range"><output id="gval" for="guests">200</output><input type="range" id="guests" name="guests" min="20" max="1500" step="10" value="200" aria-label="Guest count"></div>
 <p class="sub">Budget range (optional)</p><div class="opts" role="radiogroup" aria-label="Budget range (optional)">{bud}</div></fieldset>
 <fieldset hidden><legend>Tell us what you are imagining</legend>
 <label class="fl"><textarea name="imagining" aria-label="Tell us what you are imagining"></textarea></label></fieldset>
-<fieldset hidden><legend>Your details</legend>
-<label class="fl">Your name*<input id="fname" type="text" name="name" required autocomplete="name"></label>
-<label class="fl">Email*<input type="email" name="email" required autocomplete="email"></label>
-<label class="fl">WhatsApp or phone<input type="tel" name="phone" autocomplete="tel"></label></fieldset>
-<div class="fnav"><button type="button" class="btn line" id="fback">Back</button><button type="submit" class="btn solid" id="fnext" data-last="Send your enquiry">Continue</button></div>
+
+<div class="fnav"><button type="button" class="btn line" id="fback">Back</button><button type="submit" class="btn solid" id="fnext" data-last="Send Your Enquiry">Continue</button></div>
 <p class="priv">Your details stay with Astute and are used to respond to your enquiry.</p>
 </form>
 <div id="thanks" role="status"><h2>Thank you for reaching out.</h2>
-<p>We look forward to hearing your story. Someone from our team will be in touch personally.</p>
+<p>We look forward to hearing your story.</p><p>Someone from our team will be in touch personally.</p>
 <small>Design prototype: this form does not send anything yet.</small></div>
 </div></section>
 <section class="sec" id="direct">
