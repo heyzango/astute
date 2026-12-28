@@ -11,6 +11,15 @@ if (fine) root.classList.add('fine');
 root.classList.add('js');
 const HERO = (() => { let h = new URLSearchParams(location.search).get('hero'); try { if (h) sessionStorage.setItem('astuteHero', h); else h = sessionStorage.getItem('astuteHero'); } catch (e) {} return ['velvet', 'monogram', 'film'].includes(h) ? h : 'velvet'; })();
 root.dataset.hero = HERO;
+if (HERO === 'film') {
+  const v = document.querySelector('#hero .hx-vid'), nc = navigator.connection || {};
+  if (v && !reduce && !nc.saveData) {
+    v.src = (innerWidth < 760 ? v.dataset.srcM : v.dataset.src);
+    v.addEventListener('playing', () => v.classList.add('on'), { once: true });
+    const go = () => v.play().catch(() => {});
+    if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
+  }
+}
 if (HERO !== 'velvet') for (const id of ['hero', 'curtain']) { const hs = document.getElementById(id); if (hs) { delete hs.dataset.scene; delete hs.dataset.img; } }
 const lowPower = !fine || innerWidth < 700 || (navigator.hardwareConcurrency || 8) <= 4;
 const Q = lowPower ? .55 : 1;

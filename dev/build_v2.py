@@ -51,7 +51,7 @@ home_extra = '''
 STEPS4 = [('Envision', 'First, we listen.'), ('Refine', 'Give the idea its shape.'), ('Sculpt', 'Bring every piece together.'), ('Actualise', 'Be there for the moment.')]
 home_body = f'''<section class="sec" id="hero" data-scene="stage" data-img="20" data-mode="hero" data-name="Welcome" style="height:200vh">
 <div class="stick"><img class="fb" src="img/20.jpg" alt="">
-<div class="hx" aria-hidden="true"><div class="hx-media"><img src="img/20.jpg" alt=""></div><div class="hx-mask"><img src="img/20.jpg" alt=""></div><img class="hx-mono ghost" src="brand/monogram-gold.png" alt=""><img class="hx-mono fill" src="brand/monogram-gold.png" alt=""><p class="hx-k">Astute · Est. 2014<i></i></p></div>
+<div class="hx" aria-hidden="true"><div class="hx-media"><img src="img/22.jpg" alt=""><video class="hx-vid" muted loop playsinline preload="none" data-src="vid/hero-film.mp4" data-src-m="vid/hero-film-m.mp4"></video></div><div class="hx-mask"><img src="img/20.jpg" alt=""></div><img class="hx-mono ghost" src="brand/monogram-gold.png" alt=""><img class="hx-mono fill" src="brand/monogram-gold.png" alt=""><p class="hx-k">Astute · Est. 2014<i></i></p></div>
 <div class="t"><p class="kick">Astute · Est. 2014</p>
 <h1>The Art Of <em>Extraordinary Events.</em></h1>
 <div class="row"><p class="lede">A considered approach to extraordinary celebrations, where every detail is an expression of impeccable taste. From weddings and private celebrations to corporate events and artist management, one team brings it all together, from the first brief to the last guest.</p>
