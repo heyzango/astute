@@ -218,9 +218,9 @@ footer .s{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;mar
 html[data-hero=monogram] #hero .hx,html[data-hero=film] #hero .hx{display:block;position:absolute;inset:0;overflow:hidden;background:#0d0406}
 html[data-hero=monogram] #hero .fb,html[data-hero=film] #hero .fb{display:none}
 #hero .hx-media,#hero .hx-mask{position:absolute;inset:0}
-#hero .hx-media img,#hero .hx-mask img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#hero .hx-media img,#hero .hx-mask img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 html[data-hero=film] .hx-mask,html[data-hero=film] .hx-mono,html[data-hero=film] .hx-k{display:none}
-html[data-hero=film] .hx-media{transform:scale(calc(1 + var(--p,0)*.1));filter:brightness(calc(.66 - var(--p,0)*.4));animation:hxIn 2.2s cubic-bezier(.2,.7,.1,1) both}
+html[data-hero=film] .hx-media{transform:scale(calc(1 + var(--p,0)*.1));filter:brightness(calc(.92 - var(--p,0)*.4));animation:hxIn 2.2s cubic-bezier(.2,.7,.1,1) both}
 html[data-hero=film] .hx-media img{transform-origin:58% 48%;animation:hxKen 28s ease-in-out infinite alternate}
 html[data-hero=film] .hx::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,4,6,.55),rgba(13,4,6,.1) 26%,rgba(13,4,6,.55) 55%,rgba(13,4,6,.95))}
 html[data-hero=film] #hero .t{opacity:clamp(0,1 - (var(--p,0) - .25)*3,1)}
@@ -229,7 +229,7 @@ html[data-hero=film] #hero .t{opacity:clamp(0,1 - (var(--p,0) - .25)*3,1)}
 html[data-hero=monogram] .hx-media{display:none}
 html[data-hero=monogram] .hx{--s:calc(30vmin*(1 + var(--p,0)*var(--p,0)*70))}
 html[data-hero=monogram] .hx-mask{-webkit-mask:url(brand/monogram-gold.webp) center/var(--s) auto no-repeat;mask:url(brand/monogram-gold.webp) center/var(--s) auto no-repeat}
-html[data-hero=monogram] .hx-mask img{transform:scale(calc(1.3 - var(--p,0)*.3));filter:brightness(calc(.95 - var(--p,0)*.3))}
+html[data-hero=monogram] .hx-mask img{transform:scale(calc(1.15 - var(--p,0)*.15));filter:brightness(calc(1.1 - var(--p,0)*.3))}
 html[data-hero=monogram] .hx::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(13,4,6,.85));opacity:clamp(0,(var(--p,0) - .4)*3,1)}
 .hx-mono{position:absolute;left:50%;top:50%;width:var(--s);height:auto;transform:translate(-50%,-50%);pointer-events:none}
 .hx-mono.ghost{opacity:calc(.16*clamp(0,1 - var(--p,0)*6,1))}
