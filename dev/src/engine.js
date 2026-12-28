@@ -11,7 +11,7 @@ if (fine) root.classList.add('fine');
 root.classList.add('js');
 const HERO = (() => { let h = new URLSearchParams(location.search).get('hero'); try { if (h) sessionStorage.setItem('astuteHero', h); else h = sessionStorage.getItem('astuteHero'); } catch (e) {} return ['velvet', 'monogram', 'film'].includes(h) ? h : 'velvet'; })();
 root.dataset.hero = HERO;
-if (HERO !== 'velvet') { const hs = document.getElementById('hero'); if (hs) { delete hs.dataset.scene; delete hs.dataset.img; } }
+if (HERO !== 'velvet') for (const id of ['hero', 'curtain']) { const hs = document.getElementById(id); if (hs) { delete hs.dataset.scene; delete hs.dataset.img; } }
 const lowPower = !fine || innerWidth < 700 || (navigator.hardwareConcurrency || 8) <= 4;
 const Q = lowPower ? .55 : 1;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));

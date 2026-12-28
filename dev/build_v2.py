@@ -124,6 +124,7 @@ home_body = f'''<section class="sec" id="hero" data-scene="stage" data-img="20" 
 </div></section>'''
 home_end = '''<section class="sec finale" id="curtain" data-scene="stage" data-img="13" data-mode="finale" data-name="Your story" style="height:190vh">
 <div class="stick"><img class="fb" src="img/13.jpg" alt="">
+<div class="fx" aria-hidden="true"><div class="fx-media"><img src="img/21.jpg" alt=""></div><div class="fx-mask"><img src="img/21.jpg" alt=""></div><img class="fx-mono" src="brand/monogram-gold.png" alt=""></div>
 <nav class="hxsw" aria-label="Hero options for review"><span>Hero</span><a href="index.html?hero=velvet" data-h="velvet">1 · Velvet</a><a href="index.html?hero=monogram" data-h="monogram">2 · Monogram</a><a href="index.html?hero=film" data-h="film">3 · Film</a></nav>
 <div class="end"><div><h2>Tell us what you have in mind. <em>Even if it is only a feeling.</em></h2>
 <p>The best ideas often begin that way. We would love to hear yours.</p>
