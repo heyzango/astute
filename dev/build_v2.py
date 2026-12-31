@@ -382,5 +382,8 @@ for f in ['index.html', 'about.html', 'occasions.html', 'approach.html', 'work.h
     h = open(f).read()
     h = re.sub(r'font:italic (400 )?(clamp\([^)]*\)|\d+px)(/[\d.]+)? var\(--serif\)', fix_font, h)
     h = h.replace('font-style:italic', 'font-style:normal').replace('rgba(233,218,210,.55)', 'rgba(233,218,210,.72)')
+    HS = "<script>(function(){var h=new URLSearchParams(location.search).get('hero');try{if(h)sessionStorage.setItem('astuteHero',h);else h=sessionStorage.getItem('astuteHero')}catch(e){}document.documentElement.dataset.hero=['velvet','monogram','film'].indexOf(h)>-1?h:'velvet'})()</script>"
+    if 'astuteHero' not in h.split('<main')[0]:
+        h = re.sub(r'(<body[^>]*>)', lambda m: m.group(1) + HS, h, count=1)
     open(f, 'w').write(h)
 print('v2 pages written')

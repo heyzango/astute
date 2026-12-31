@@ -20,7 +20,7 @@ if (HERO === 'film') {
     if (document.readyState === 'complete') go(); else addEventListener('load', go, { once: true });
   }
 }
-if (HERO !== 'velvet') for (const id of ['hero', 'curtain']) { const hs = document.getElementById(id); if (hs) { delete hs.dataset.scene; delete hs.dataset.img; } }
+if (HERO !== 'velvet') for (const id of ['hero', 'curtain', 'ask']) { const hs = document.getElementById(id); if (hs) { delete hs.dataset.scene; delete hs.dataset.img; } }
 const lowPower = !fine || innerWidth < 700 || (navigator.hardwareConcurrency || 8) <= 4;
 const Q = lowPower ? .55 : 1;
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
