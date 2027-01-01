@@ -1,0 +1,5 @@
+# Netlify: serve the pre-built site as-is (no build step).
+# The same site/ folder is deployed to Cloudflare via wrangler.jsonc.
+[build]
+  publish = "site"
+  command = ""

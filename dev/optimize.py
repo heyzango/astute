@@ -69,6 +69,7 @@ for p in PAGES:
     open(f'{out}/{p}.html', 'w').write(t)
 
 open(f'{out}/robots.txt', 'w').write('User-agent: *\nDisallow: /\n')
+open(f'{out}/_redirects', 'w').write('/velvet   /?hero=velvet   302\n/monogram /?hero=monogram 302\n/film     /?hero=film     302\n')
 open(f'{out}/_headers', 'w').write('''/app.*.js
   Cache-Control: public, max-age=31536000, immutable
 /site.*.css
